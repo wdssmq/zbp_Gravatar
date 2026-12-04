@@ -106,6 +106,17 @@ $(function() {
         return ob_get_clean();
 }
 
+// 纯函数：根据邮箱生成 Gravatar URL，不改动 Filter 信号
+function Gravatar_BuildUrl($member)
+{
+    global $zbp;
+    $source = str_replace('{%host%}', $zbp->host, $zbp->Config('Gravatar')->source);
+    $s = $zbp->Config('Gravatar')->default_url;
+    $s = str_replace('{%source%}', urlencode($source), $s);
+    $s = str_replace('{%emailmd5%}', md5($member->Email), $s);
+
+    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+}
 
 // 新后台 act 插槽：填充 ActionInfo，由 admin2/index.php 统一套壳渲染
 function Gravatar_Admin2_ActionInfo($action, $main)
@@ -130,28 +141,18 @@ function Gravatar_Admin2_ActionInfo($action, $main)
 function Gravatar_Url(&$member)
 {
     global $zbp;
-    $default_url = $zbp->Config('Gravatar')->default_url;
-    $source = $zbp->Config('Gravatar')->source;
-    $source = str_replace('{%host%}', $zbp->host, $source);
+    $source = str_replace('{%host%}', $zbp->host, $zbp->Config('Gravatar')->source);
 
-    if ($zbp->Config('Gravatar')->local_priority && $member->ID > 0) {
-        if (file_exists($zbp->usersdir . 'avatar/' . $member->ID . '.png')) {
-            // $GLOBALS['Filter_Plugin_Member_Avatar']['Gravatar_Url']=PLUGIN_EXITSIGNAL_BREAK;
-            // return null;
-            $GLOBALS['Filter_Plugin_Member_Avatar']['Gravatar_Url'] = PLUGIN_EXITSIGNAL_RETURN;
-            $s = $zbp->host . 'zb_users/avatar/' . $member->ID . '.png';
+    if ($zbp->Config('Gravatar')->local_priority && $member->ID > 0 && file_exists($zbp->usersdir . 'avatar/' . $member->ID . '.png')) {
+        $GLOBALS['Filter_Plugin_Member_Avatar']['Gravatar_Url'] = PLUGIN_EXITSIGNAL_RETURN;
 
-            return $s;
-        }
+        return $zbp->host . 'zb_users/avatar/' . $member->ID . '.png';
     }
 
     if ('' !== $member->Email) {
         $GLOBALS['Filter_Plugin_Member_Avatar']['Gravatar_Url'] = PLUGIN_EXITSIGNAL_RETURN;
-        $s = $default_url;
-        $s = str_replace('{%source%}', urlencode($source), $s);
-        $s = str_replace('{%emailmd5%}', md5($member->Email), $s);
 
-        return htmlspecialchars($s);
+        return Gravatar_BuildUrl($member);
     }
 
     return $source;

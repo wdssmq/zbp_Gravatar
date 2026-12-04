@@ -9,12 +9,14 @@ $zbp->Load();
 $action = 'root';
 if (!$zbp->CheckRights($action)) {
     $zbp->ShowError(6);
-    die();
+
+    exit();
 }
 
 if (!$zbp->CheckPlugin('Gravatar')) {
     $zbp->ShowError(48);
-    die();
+
+    exit();
 }
 
 $blogtitle = 'Gravatar头像';
@@ -33,6 +35,7 @@ if (count($_POST) > 0) {
 }
 
 require $blogpath . 'zb_system/admin/admin_header.php';
+
 require $blogpath . 'zb_system/admin/admin_top.php';
 
 ?>
@@ -53,7 +56,7 @@ require $blogpath . 'zb_system/admin/admin_top.php';
 </tr>
 <tr>
 <td><p align='left'><b>·Gravatar URL</b><br/><span class='note'></span></p></td>
-<td><p><input id='default_url' name='default_url' style='width:90%;' type='text' value='<?php echo $zbp->Config('Gravatar')->default_url ?>' /></p></td>
+<td><p><input id='default_url' name='default_url' style='width:90%;' type='text' value='<?php echo $zbp->Config('Gravatar')->default_url; ?>' /></p></td>
 </tr>
 <tr>
 <td><span class='note'>可选值: </span></td>
@@ -69,7 +72,7 @@ require $blogpath . 'zb_system/admin/admin_top.php';
 </tr>
 <tr>
 <td><p align='left'><b>·无邮箱时的替换图片地址</b><br/><span class='note'></span></p></td>
-<td><p><input id='source' name='source' style='width:90%;' type='text' value='<?php echo $zbp->Config('Gravatar')->source ?>' /></p></td>
+<td><p><input id='source' name='source' style='width:90%;' type='text' value='<?php echo $zbp->Config('Gravatar')->source; ?>' /></p></td>
 </tr>
 <tr>
 <td><span class='note'>默认值: </span></td>
@@ -77,14 +80,14 @@ require $blogpath . 'zb_system/admin/admin_top.php';
 </tr>
 <tr>
 <td><p align='left'><b>·注册会员优先查找本地头像</b><br/><span class='note'></span></p></td>
-<td><p><input id='local_priority' name='local_priority' class="checkbox" type='text' value='<?php echo $zbp->Config('Gravatar')->local_priority ?>' /></p></td>
+<td><p><input id='local_priority' name='local_priority' class="checkbox" type='text' value='<?php echo $zbp->Config('Gravatar')->local_priority; ?>' /></p></td>
 </tr>
 
 </table>
     <p>CDN源有不能访问的问题或是有新的CDN源出现，请在插件发布<a target="_blank" href="https://app.zblogcn.com/?id=223">https://app.zblogcn.com/?id=223</a>页面讨论。</p>
       <hr/>
       <p>
-        <input type="submit" class="button" value="<?php echo $lang['msg']['submit'] ?>" />
+        <input type="submit" class="button" value="<?php echo $lang['msg']['submit']; ?>" />
       </p>
     </form>
     <script type="text/javascript">ActiveLeftMenu("aPluginMng");</script>

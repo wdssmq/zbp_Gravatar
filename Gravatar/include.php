@@ -1,5 +1,5 @@
 <?php
-
+// 2026-12-04
 //注册插件
 RegisterPlugin("Gravatar", "ActivePlugin_Gravatar");
 
